@@ -31,7 +31,7 @@ export function Input({
                     className={cn(
                         "text-sm font-medium tracking-tight select-none",
                         disabled && "opacity-50 cursor-not-allowed",
-                        isError && "text-destructive"
+                        isError && "text-error"
                     )}
                 >
                     {label}
@@ -50,11 +50,15 @@ export function Input({
                     "focus-visible:ring-2 focus-visible:ring-offset-2",
 
                     isError && [
-                        "border-destructive",
-                        "hover:border-destructive/70",
-                        "focus-visible:ring-destructive",
-                        "text-destructive",
-                        "placeholder:text-destructive/50"
+                        "border-error",
+                        "hover:border-error",
+                        "focus-visible:border-error",
+                        "focus-visible:ring-error",
+                        "text-error",
+                        "placeholder:text-error",
+                        "aria-invalid:border-error",
+                        "aria-invalid:ring-error/20",
+                        "dark:aria-invalid:ring-error/40"
                     ],
                     className
                 )}
@@ -62,7 +66,7 @@ export function Input({
             />
 
             {isError && (
-                <span id={errorId} className="text-xs font-medium text-destructive transition-all">
+                <span id={errorId} className="text-xs font-medium text-error transition-all">
                     {errorText}
                 </span>
             )}
