@@ -7,16 +7,27 @@ export interface InputProps extends React.ComponentProps<typeof ShadcnInput> {
     errorText?: string;
 }
 
-export function Input({ className, type = "text", label, errorText, disabled, ...props }: InputProps) {
+export function Input({
+    className,
+    type = "text",
+    label,
+    errorText,
+    disabled,
+    id,
+    "aria-describedby": ariaDescribedBy,
+    ...props
+}: InputProps) {
     const generatedId = React.useId();
+    const inputId = id ?? generatedId;
     const isError = Boolean(errorText);
-    const errorId = `${generatedId}-error`;
+    const errorId = `${inputId}-error`;
+    const describedBy = [ariaDescribedBy, isError ? errorId : undefined].filter(Boolean).join(" ") || undefined;
 
     return (
-        <div className="w-full max-w-sm flex flex-col gap-1.5">
+        <div className="w-full flex flex-col gap-1.5">
             {label && (
                 <label
-                    htmlFor={generatedId}
+                    htmlFor={inputId}
                     className={cn(
                         "text-sm font-medium tracking-tight select-none",
                         disabled && "opacity-50 cursor-not-allowed",
@@ -28,11 +39,11 @@ export function Input({ className, type = "text", label, errorText, disabled, ..
             )}
 
             <ShadcnInput
-                id={generatedId}
+                id={inputId}
                 type={type}
                 disabled={disabled}
                 aria-invalid={isError}
-                aria-describedby={isError ? errorId : undefined}
+                aria-describedby={describedBy}
                 className={cn(
                     "transition-shadow duration-200",
                     "hover:border-ring/60",
