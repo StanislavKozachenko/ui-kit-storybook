@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsup && npm run build:css",
     "build:css": "tailwindcss -i src/globals.css -o dist/styles.css --minify",
+    "check:dist": "node scripts/check-dist.mjs",
     "changeset": "changeset",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",

@@ -35,6 +35,9 @@ jobs:
       - name: Build package
         run: npm run build
 
+      - name: Check package output
+        run: npm run check:dist
+
       - name: Build Storybook
         run: npm run build-storybook
 

@@ -58,7 +58,10 @@ const ControlledForm = () => {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4 max-w-sm">
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            style={{ display: "flex", flexDirection: "column", gap: "1rem", maxWidth: "24rem" }}
+        >
             <Input
                 label="Имя пользователя"
                 placeholder="Введите никнейм"

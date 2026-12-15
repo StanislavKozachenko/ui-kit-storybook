@@ -1,4 +1,9 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+
+@source "./components";
+@source "./shared/ui/shadcn";
+@source not "./components/**/*.stories.tsx";
+@source not "./components/**/*.test.tsx";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -71,9 +76,3 @@
     --ring: 240 4.9% 83.9%;
 }
 
-@layer base {
-    body {
-        background-color: hsl(var(--background));
-        color: hsl(var(--foreground));
-    }
-}
