@@ -4,9 +4,7 @@
 
 ## Установка
 
-```bash
-npm install ui-kit-storybook
-```
+Пакет пока не публикуется в npm (см. [CONTRIBUTING.md](./CONTRIBUTING.md)): `npm install ui-kit-storybook` установит чужой пакет с тем же именем. Для локального использования соберите пакет командой `npm run build` и подключите его через `file:`-зависимость или `npm pack`.
 
 Пакет полагается на `react`/`react-dom` (`>=19.0.0`), указанные как `peerDependencies` — версию выбирает потребитель, пакет не тянет свою.
 
@@ -73,8 +71,8 @@ import { Input } from "ui-kit-storybook";
 
 | Проп        | Тип      | Описание                                                        |
 |-------------|----------|--------------------------------------------------------------------|
-| `label`     | `string` | Подпись поля, автоматически связывается с `<input>` через `htmlFor`/`id` |
-| `errorText` | `string` | Текст ошибки под полем; также выставляет `aria-invalid` и `aria-describedby` на `<input>` |
+| `label`     | `string` | Подпись поля, автоматически связывается с `<input>` через `htmlFor`/`id`; переданный `id` сохраняется |
+| `errorText` | `string` | Текст ошибки под полем; также выставляет `aria-invalid` и `aria-describedby` на `<input>` (внешний `aria-describedby` объединяется с id ошибки) |
 
 Состояния `default`/`hovered`/`focused`/`error`/`disabled` стилизованы напрямую в обёртке.
 
