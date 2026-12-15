@@ -3,6 +3,7 @@ import { withThemeByClassName } from "@storybook/addon-themes";
 import { DocsContainer, type DocsContainerProps } from "@storybook/addon-docs/blocks";
 import { themes } from "storybook/theming";
 import "../src/globals.css";
+import "./preview.css";
 
 const ThemedDocsContainer = (props: DocsContainerProps) => {
   const currentTheme = (props.context as any)?.store?.userGlobals?.globals?.theme;
