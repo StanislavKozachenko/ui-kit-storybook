@@ -1,4 +1,6 @@
+import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect as storyExpect, userEvent, within } from "storybook/test";
 import { Input } from "./Input";
 import { Button } from "../Button";
 import { useForm } from "react-hook-form";
@@ -52,9 +54,10 @@ const ControlledForm = () => {
         resolver: zodResolver(FormSchema),
         defaultValues: { username: "" },
     });
+    const [result, setResult] = useState("");
 
     const onSubmit = (data: FormValues) => {
-        alert(`Форма успешно отправлена: ${JSON.stringify(data)}`);
+        setResult(`Форма успешно отправлена: ${data.username}`);
     };
 
     return (
@@ -69,10 +72,28 @@ const ControlledForm = () => {
                 {...register("username")}
             />
             <Button type="submit">Отправить форму</Button>
+            {result && <p role="status">{result}</p>}
         </form>
     );
 };
 
 export const InteractiveForm: Story = {
     render: () => <ControlledForm />,
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const input = canvas.getByLabelText("Имя пользователя");
+
+        await userEvent.type(input, "ab");
+        await userEvent.click(canvas.getByRole("button", { name: "Отправить форму" }));
+
+        const error = await canvas.findByText("Имя пользователя должно быть не менее 3 символов");
+        await storyExpect(error.textContent).toBe("Имя пользователя должно быть не менее 3 символов");
+
+        await userEvent.clear(input);
+        await userEvent.type(input, "alice");
+        await userEvent.click(canvas.getByRole("button", { name: "Отправить форму" }));
+
+        const status = await canvas.findByRole("status");
+        await storyExpect(status.textContent).toBe("Форма успешно отправлена: alice");
+    },
 };
