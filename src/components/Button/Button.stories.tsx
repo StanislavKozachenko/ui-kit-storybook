@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { expect as storyExpect, fn, userEvent, within } from "storybook/test";
 import { Button } from "./Button";
 
 const meta: Meta<typeof Button> = {
@@ -12,7 +13,7 @@ const meta: Meta<typeof Button> = {
         },
         size: {
             control: "select",
-            options: ["default", "sm", "lg", "icon"],
+            options: ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"],
         },
         disabled: { control: "boolean" },
         error: { control: "boolean" },
@@ -54,5 +55,46 @@ export const Icon: Story = {
         size: "icon",
         "aria-label": "Добавить",
         children: <PlusIcon />,
+    },
+};
+
+const variants = ["default", "destructive", "outline", "secondary", "ghost", "link"] as const;
+
+export const Variants: Story = {
+    render: () => (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
+            {variants.map((variant) => (
+                <Button key={variant} variant={variant}>
+                    {variant}
+                </Button>
+            ))}
+        </div>
+    ),
+};
+
+const sizes = ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] as const;
+
+export const Sizes: Story = {
+    render: () => (
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
+            {sizes.map((size) => (
+                <Button key={size} size={size} aria-label={size.startsWith("icon") ? size : undefined}>
+                    {size.startsWith("icon") ? <PlusIcon /> : size}
+                </Button>
+            ))}
+        </div>
+    ),
+};
+
+export const Click: Story = {
+    args: {
+        children: "Нажми меня",
+        onClick: fn(),
+    },
+    play: async ({ canvasElement, args }) => {
+        const canvas = within(canvasElement);
+
+        await userEvent.click(canvas.getByRole("button", { name: "Нажми меня" }));
+        await storyExpect(args.onClick).toHaveBeenCalledOnce();
     },
 };

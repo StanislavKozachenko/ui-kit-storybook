@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { render } from "vitest-browser-react";
 import { Input } from "./Input";
 
@@ -51,5 +51,45 @@ describe("Input Component", () => {
         expect(input?.className).toContain("w-64");
         expect(input?.parentElement?.className).not.toContain("max-w-sm");
         expect(input?.parentElement?.className).toContain("w-full");
+    });
+
+    it("should support controlled usage", async () => {
+        const onChange = vi.fn();
+        const ControlledInput = () => {
+            const [value, setValue] = React.useState("");
+            return (
+                <Input
+                    label="Email"
+                    value={value}
+                    onChange={(event) => {
+                        setValue(event.target.value);
+                        onChange(event);
+                    }}
+                />
+            );
+        };
+
+        const screen = await render(<ControlledInput />);
+        const input = screen.getByRole("textbox");
+
+        await input.fill("user@example.com");
+
+        await expect.element(input).toHaveValue("user@example.com");
+        expect(onChange).toHaveBeenCalled();
+    });
+
+    it("should forward ref to the input element", async () => {
+        const ref = React.createRef<HTMLInputElement>();
+        await render(<Input label="Email" ref={ref} />);
+
+        expect(ref.current).toBeInstanceOf(HTMLInputElement);
+    });
+
+    it("should focus the input when its label is clicked", async () => {
+        const screen = await render(<Input id="email" label="Email" />);
+
+        await screen.getByText("Email").click();
+
+        expect(document.activeElement).toBe(screen.getByRole("textbox").element());
     });
 });
