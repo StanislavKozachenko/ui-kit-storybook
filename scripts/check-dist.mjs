@@ -12,9 +12,15 @@ const failures = checks
     .filter(([, pattern]) => pattern.test(css))
     .map(([name, , message]) => `${name}: ${message}`);
 
+const { sideEffects } = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
+
+if (!Array.isArray(sideEffects) || !sideEffects.includes("**/*.css")) {
+    failures.push('package.json: sideEffects must list "**/*.css", otherwise webpack drops the styles.css import');
+}
+
 if (failures.length > 0) {
     console.error(failures.join("\n"));
     process.exit(1);
 }
 
-console.log("dist/styles.css checks passed");
+console.log("package output checks passed");
