@@ -3,7 +3,9 @@ import { Input as ShadcnInput } from "@/shared/ui/shadcn/input";
 import { cn } from "cn";
 
 export interface InputProps extends React.ComponentProps<typeof ShadcnInput> {
+    /** Подпись поля, связанная с `<input>` через `htmlFor`/`id`. */
     label?: string;
+    /** Текст ошибки под полем; также выставляет `aria-invalid` и дополняет `aria-describedby`. */
     errorText?: string;
 }
 
