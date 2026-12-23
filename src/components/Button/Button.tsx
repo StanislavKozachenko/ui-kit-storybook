@@ -3,6 +3,7 @@ import { Button as ShadcnButton } from "@/shared/ui/shadcn/button";
 import { cn } from "cn";
 
 export interface ButtonProps extends React.ComponentProps<typeof ShadcnButton> {
+    /** Показывает деструктивный вид (`variant="destructive"`) независимо от переданного `variant`. */
     error?: boolean;
 }
 

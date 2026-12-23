@@ -14,10 +14,11 @@ npm run test              # прогон тестов (Vitest + Playwright, вк
 npm run test:coverage     # то же самое + отчёт о покрытии (порог задан в vitest.config.ts)
 npm run typecheck         # tsc --noEmit
 npm run build              # сборка пакета (tsup) + компиляция Tailwind CSS в dist/styles.css
+npm run check:dist        # проверка собранного пакета (запускать после build)
 npm run build-storybook   # статическая сборка Storybook
 ```
 
-CI (`.github/workflows/ci.yml`) на каждый push/PR в `main`/`master` прогоняет тот же набор шагов: typecheck → тесты с покрытием → сборка пакета → сборка Storybook.
+CI (`.github/workflows/ci.yml`) на каждый push/PR в `main`/`master` прогоняет тот же набор шагов: typecheck → тесты с покрытием → сборка пакета → проверка пакета (`check:dist`) → сборка Storybook.
 
 ## Структура проекта
 
