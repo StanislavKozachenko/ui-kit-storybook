@@ -47,19 +47,10 @@ export function Input({
                 className={cn(
                     "transition-shadow duration-200",
                     "hover:border-ring/60",
-                    "focus-visible:ring-2 focus-visible:ring-offset-2",
-
-                    isError && [
-                        "border-error",
-                        "hover:border-error",
-                        "focus-visible:border-error",
-                        "focus-visible:ring-error",
-                        "text-error",
-                        "placeholder:text-error",
-                        "aria-invalid:border-error",
-                        "aria-invalid:ring-error/20",
-                        "dark:aria-invalid:ring-error/40"
-                    ],
+                    "focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                    "focus-visible:outline-hidden",
+                    "aria-invalid:border-error aria-invalid:ring-error dark:aria-invalid:ring-error",
+                    isError && "text-error placeholder:text-error",
                     className
                 )}
                 {...props}
